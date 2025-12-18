@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бібліотека Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-book-reader"></i>
+                <span>Бібліотека</span>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" onclick="showDashboard(); return false;">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" onclick="showBooks(); return false;">
+                <i class="fas fa-book"></i>
+                <span>Книги</span>
+            </a>
+            <a href="#" class="nav-item" onclick="showFunctions(); return false;">
+                <i class="fas fa-function"></i>
+                <span>Функції</span>
+            </a>
+            <a href="#" class="nav-item" onclick="showProcedures(); return false;">
+                <i class="fas fa-cogs"></i>
+                <span>Процедури</span>
+            </a>
+            <a href="#" class="nav-item" onclick="showDatabase(); return false;">
+                <i class="fas fa-database"></i>
+                <span>База даних</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="sidebar-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <button class="btn-icon" onclick="toggleTheme()">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Alert Container -->
+        <div id="alertContainer" class="alert-container"></div>
+
+        <!-- Dashboard Section -->
+        <div id="dashboardSection" class="content-section">
+            <div class="stats-grid">
+                <div class="stat-card stat-primary">
+                    <div class="stat-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalBooks">-</h3>
+                        <p>Всього книг</p>
+                    </div>
+                </div>
+                <div class="stat-card stat-success">
+                    <div class="stat-icon">
+                        <i class="fas fa-hand-holding"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalLoans">-</h3>
+                        <p>Активних видач</p>
+                    </div>
+                </div>
+                <div class="stat-card stat-info">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalReaders">-</h3>
+                        <p>Читачів</p>
+                    </div>
+                </div>
+                <div class="stat-card stat-warning">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalAuthors">-</h3>
+                        <p>Авторів</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Books Section -->
+        <div id="booksSection" class="content-section" style="display: none;">
+            <div class="section-header">
+                <h2>Книги</h2>
+                <button class="btn-primary-modern" onclick="showAddBookForm()">
+                    <i class="fas fa-plus"></i> Додати книгу
+                </button>
+            </div>
+            <div id="booksList" class="books-grid"></div>
+        </div>
+
+        <!-- Book Details Section -->
+        <div id="bookDetailsSection" class="content-section" style="display: none;">
+            <button class="btn-back" onclick="showBooks()">
+                <i class="fas fa-arrow-left"></i> Назад до списку
+            </button>
+            <div id="bookDetails"></div>
+        </div>
+
+        <!-- Functions Section -->
+        <div id="functionsSection" class="content-section" style="display: none;">
+            <div class="section-header">
+                <h2>Виконання функцій</h2>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card-modern">
+                        <div class="card-header-modern">
+                            <h5><i class="fas fa-calculator"></i> Скалярна функція</h5>
+                        </div>
+                        <div class="card-body-modern">
+                            <select id="scalarFunctionSelect" class="form-select-modern mb-3"></select>
+                            <div id="scalarParams"></div>
+                            <button class="btn-primary-modern w-100" onclick="executeScalarFunction()">
+                                <i class="fas fa-play"></i> Виконати
+                            </button>
+                            <div id="scalarResult" class="mt-3"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card-modern">
+                        <div class="card-header-modern">
+                            <h5><i class="fas fa-table"></i> Таблична функція</h5>
+                        </div>
+                        <div class="card-body-modern">
+                            <select id="tableFunctionSelect" class="form-select-modern mb-3"></select>
+                            <div id="tableParams"></div>
+                            <button class="btn-primary-modern w-100" onclick="executeTableFunction()">
+                                <i class="fas fa-play"></i> Виконати
+                            </button>
+                            <div id="tableResult" class="mt-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Procedures Section -->
+        <div id="proceduresSection" class="content-section" style="display: none;">
+            <div class="section-header">
+                <h2>Виконання процедур</h2>
+            </div>
+            <div class="card-modern">
+                <div class="card-header-modern">
+                    <h5><i class="fas fa-cogs"></i> Процедури бази даних</h5>
+                </div>
+                <div class="card-body-modern">
+                    <select id="procedureSelect" class="form-select-modern mb-3">
+                        <option value="">Виберіть процедуру</option>
+                    </select>
+                    <div id="procedureParams"></div>
+                    <button class="btn-primary-modern w-100" onclick="executeProcedure()">
+                        <i class="fas fa-play"></i> Виконати
+                    </button>
+                    <div id="procedureResult" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Database Section -->
+        <div id="databaseSection" class="content-section" style="display: none;">
+            <div class="section-header">
+                <h2>Структура бази даних</h2>
+            </div>
+            <div id="databaseStructure"></div>
+        </div>
+    </div>
+
+    <!-- Add Book Modal -->
+    <div class="modal fade" id="addBookModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content-modern">
+                <div class="modal-header-modern">
+                    <h5 class="modal-title"><i class="fas fa-plus-circle"></i> Додати нову книгу</h5>
+                    <button type="button" class="btn-close-modern" data-bs-dismiss="modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body-modern">
+                    <form id="addBookForm">
+                        <div class="form-group-modern">
+                            <label class="form-label-modern">Назва книги</label>
+                            <input type="text" class="form-input-modern" id="bookTitle" required>
+                        </div>
+                        <div class="form-group-modern">
+                            <label class="form-label-modern">ID автора</label>
+                            <input type="number" class="form-input-modern" id="authorId" required>
+                        </div>
+                        <div class="form-group-modern">
+                            <label class="form-label-modern">ID видавництва</label>
+                            <input type="number" class="form-input-modern" id="publisherId" required>
+                        </div>
+                        <div class="form-group-modern">
+                            <label class="form-label-modern">ID відділу</label>
+                            <input type="number" class="form-input-modern" id="departmentId" required>
+                        </div>
+                        <div class="form-group-modern">
+                            <label class="form-label-modern">Рік видання</label>
+                            <input type="number" class="form-input-modern" id="publicationYear" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer-modern">
+                    <button type="button" class="btn-secondary-modern" data-bs-dismiss="modal">Скасувати</button>
+                    <button type="button" class="btn-primary-modern" onclick="submitAddBook()">
+                        <i class="fas fa-check"></i> Додати
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
